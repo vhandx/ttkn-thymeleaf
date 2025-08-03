@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/layout}">
+<head>
+    <title>Report</title>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-cookie/1.4.1/jquery.cookie.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div layout:fragment="content">
+    <section class="my-5">
+        <div class="container">
+            <div class="col mb-5">
+                <canvas id="province-2"></canvas>
+            </div>
+
+            <div class="col mb-5">
+                <canvas id="province-6"></canvas>
+            </div>
+        </div>
+
+        <div class="container mb-5">
+            <canvas id="province-chart"></canvas>
+        </div>
+
+        <div class="container mb-5">
+            <canvas id="potential-chart"></canvas>
+        </div>
+
+        <script type="text/javascript" th:inline="javascript">
+
+            function fn_back_to_top() {
+                let back_to_top = document.getElementById("btn-back-to-top");
+                window.onscroll = function () {
+                    scrollFunction();
+                };
+
+                function scrollFunction() {
+                    if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
+                        back_to_top.style.display = "block";
+                    } else {
+                        back_to_top.style.display = "none";
+                    }
+                }
+
+                function backToTop() {
+                    console.log("backToTop");
+                    document.body.scrollTop = 0;
+                    document.documentElement.scrollTop = 0;
+                }
+
+                back_to_top.addEventListener("click", backToTop);
+            }
+
+            function fn_chart(){
+                const ctx_province = document.getElementById('province-chart');
+                const ctx_potential = document.getElementById('potential-chart');
+
+
+                const ctx_province_2 = document.getElementById('province-2');
+                const ctx_province_6 = document.getElementById('province-6');
+
+                const opt1 = {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Thống kê'
+                        }
+                    }
+                };
+
+
+                const opt2 = {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Số liệu vùng 2 - Đồng bằng Sông Hồng'
+                        }
+                    }
+                };
+
+                const opt6 = {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Số liệu vùng 6 - Đồng bằng Sông Cửu Long'
+                        }
+                    }
+                };
+
+
+                var url = /*[[@{/api/fetch-top10-area}]]*/ null; // Thymeleaf URL expression
+                $.ajax({
+                    type: 'GET',
+                    url: url,
+                    dataType: 'json', // Expecting JSON response
+                    success: function(data) {
+                        new Chart(ctx_province, {
+                            type:'polarArea',
+                            data: JSON.parse(data.province_area),
+                            options: opt1
+                        });
+
+                        new Chart(ctx_potential, {
+                            type:'polarArea',
+                            data: JSON.parse(data.potential_area),
+                            options: opt1
+                        });
+
+                        let data2 = JSON.parse(data.province_2);
+                        let data6 = JSON.parse(data.province_6);
+
+                        for(const d of data2.datasets) {
+                            if(d.order === 0) {
+                                d.type = 'line';
+                                d.borderColor = "green";
+                                d.backgroundColor = "green";
+                            }
+
+                            if(d.order === 1) {
+                                d.borderColor = "red";
+                                d.backgroundColor = "red";
+                            }
+
+                            if(d.order === 2) {
+                                d.borderColor = "blue";
+                                d.backgroundColor = "blue";
+                            }
+                        }
+
+                        for(const d of data6.datasets) {
+                            if(d.order === 0) {
+                                d.type = 'line';
+                                d.borderColor = "green";
+                                d.backgroundColor = "green";
+                            }
+
+                            if(d.order === 1) {
+                                d.borderColor = "red";
+                                d.backgroundColor = "red";
+                            }
+
+                            if(d.order === 2) {
+                                d.borderColor = "blue";
+                                d.backgroundColor = "blue";
+                            }
+                        }
+
+                        new Chart(ctx_province_2, {
+                            type:'bar',
+                            data: data2,
+                            options: opt2
+                        });
+
+                        new Chart(ctx_province_6, {
+                            type:'bar',
+                            data: data6,
+                            options: opt6
+                        });
+
+                    },
+                    error: function(xhr, status, error) {
+                        console.error("AJAX Error:", status, error);
+                    }
+                });
+            }
+
+            $(document).ready(function() {
+                fn_chart();
+
+                if($.cookie("authToken")) {
+                    $("#menu_pc").find("li").removeClass("d-none");
+                    $(".a-login").addClass("d-none");
+                    $(".a-welcome").removeClass("d-none");
+                } else {
+                    $(".a-login").removeClass("d-none");
+                    $(".a-welcome").addClass("d-none");
+                }
+            });
+
+        </script>
+    </section>
+</div>
+</body>
+</html>

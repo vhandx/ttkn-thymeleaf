@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Header</title>
+</head>
+<body>
+    <div th:fragment="header" class ="header-nav">
+        <header>
+            <div id="web-head">
+                <div class="header-content">
+                    <div class="header-left d-flex">
+                        <div class="align-content-center align-items-center">
+                            <div class="head-g1">
+                                <div class="d-flex">
+                                    <img th:src="@{/images/logo.svg}" alt="logo">
+                                    <div class="title d-flex flex-column">
+                                        <h1>CỤC QUẢN LÝ VÀ XÂY DỰNG CÔNG TRÌNH THỦY LỢI</h1>
+                                        <h2>TRANG THÔNG TIN QUẢN LÝ VẬN HÀNH VÀ TƯỚI TIÊU</h2>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="head-g2">
+                                <div class="d-flex">
+                                    <img th:src="@{/images/logo.svg}" alt="logo">
+                                    <div class="title d-flex flex-column">
+                                        <h1>CỤC QUẢN LÝ VÀ XÂY DỰNG CÔNG TRÌNH THỦY LỢI</h1>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <nav id="menu_pc" class="nav-menu d-lg-block d-md-block d-none">
+                        <ul>
+                            <th:block th:each="menu : ${menus}">
+                                <th:block th:if="${menu.type==0}">
+                                    <li th:class="'mnu '+${currentUri == menu.url ? 'active' : ''}"><a th:attr="href=${menu.url}" th:text="${menu.name}"></a></li>
+                                </th:block>
+                                <th:block th:unless="${menu.type==0}">
+                                    <li th:class="'mnu d-none '+${currentUri == menu.url ? 'active' : ''}"><a th:attr="href=${menu.url}" th:text="${menu.name}"></a></li>
+                                </th:block>
+                            </th:block>
+
+                            <li>
+                                <a class="a-welcome d-none" data-bs-toggle="modal">Xin chào Admin</a>
+                            </li>
+                            <li>
+                                <a class="a-login d-none" data-bs-toggle="modal" data-bs-target="#loginModal">Đăng nhập</a>
+                            </li>
+
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="loginModalLabel">Đăng nhập hệ thống</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <form th:action="@{/login}" th:object="${loginForm}" method="post">
+
+                            <div class="modal-body">
+                                <div th:if="${error}" class="alert alert-danger" role="alert">
+                                    <p th:text="${error}"></p>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="username" class="form-label">Tên đăng nhập/Email</label>
+                                    <input type="text" class="form-control" id="username" name="username">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="password" class="form-label">Mật khẩu</label>
+                                    <input type="password" class="form-control" id="password" name="password">
+                                </div>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Thoát</button>
+                                <button type="submit" class="btn btn-primary">Đăng nhập</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+    </div>
+
+</body>
+</html>

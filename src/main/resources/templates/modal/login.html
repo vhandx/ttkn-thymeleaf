@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>loginModal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div th:fragment="modal(id)" th:id="${id}" class="modal fade" tabindex="-1" aria-labelledby="loginModalLabel">
+        <form th:action="@{/login}" th:object="${loginForm}" method="post">
+            <div class="modal-dialog modal-dialog-centered">
+
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="loginModalLabel">Đăng nhập hệ thống</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Tên đăng nhập/Email</label>
+                            <input type="text" class="form-control" id="username">
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Mật khẩu</label>
+                            <input type="password" class="form-control" id="password">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button id="btn-exit" type="button" class="btn btn-secondary" data-bs-dismiss="modal">Thoát</button>
+                        <button id="btn-login" type="button" class="btn btn-primary">Đăng nhập</button>
+                    </div>
+                </div>
+            </div>
+
+            <script type="text/javascript" th:inline="javascript">
+
+            </script>
+        </form>
+    </div>
+
+</body>
+</html>
+
+
